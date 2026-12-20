@@ -39,6 +39,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         document.documentElement.dataset.theme = mode;
       })();
     </script>
+    <script
+      is:inline
+      defer
+      src="https://stats.risanb.com/script.js"
+      data-site="quran-json.risanb.com"
+    ></script>
   </head>
   <body>
     <Header current={current} />
