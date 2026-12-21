@@ -92,6 +92,12 @@ class Fetcher:
         """Fetch ``url`` and decode the body as JSON."""
         return orjson.loads(self.get_bytes(url))
 
+    @retry(
+        retry=retry_if_exception_type((RetryableStatus, httpx.TransportError)),
+        stop=stop_after_attempt(5),
+        wait=wait_exponential_jitter(initial=2, max=60),
+        reraise=True,
+    )
     def head(self, url: str) -> httpx.Response:
         """Issue a HEAD request, retrying transient failures. Used for availability probes."""
         self._throttle()
