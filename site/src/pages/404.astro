@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  missing
+  title="Page not found · quran-json"
+  description="There is no page or data file at this address."
+>
+  <main class="mx-auto max-w-2xl px-4 py-16">
+    <p class="text-muted-foreground font-mono text-sm">404</p>
+    <h1 class="mt-2 text-2xl font-semibold tracking-tight">Page not found</h1>
+    <p class="text-muted-foreground mt-3 text-sm">
+      There is no page or data file at this address. The{" "}
+      <a href="/#endpoints" class="link">
+        docs
+      </a>{" "}
+      list every path, and the{" "}
+      <a href="/app/" class="link">
+        reader
+      </a>{" "}
+      shows every chapter.
+    </p>
+  </main>
+</Base>
