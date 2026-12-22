@@ -85,9 +85,19 @@ def test_every_local_link_and_asset_resolves() -> None:
 def test_only_the_404_page_reports_a_missing_page() -> None:
     tree = _tree()
 
-    assert "data-missing" in (tree / "404.html").read_text(encoding="utf-8")
-    for page in ("index.html", "app/index.html"):
-        assert "data-missing" not in (tree / page).read_text(encoding="utf-8"), page
+    for page in ("404.html", "index.html", "app/index.html"):
+        html = (tree / page).read_text(encoding="utf-8")
+        trackers = re.findall(r"<script[^>]*data-site=[^>]*>", html)
+
+        assert len(trackers) == 1, page
+        for attribute in ("data-missing", 'data-auto="false"'):
+            assert (attribute in trackers[0]) == (page == "404.html"), f"{page}: {attribute}"
+
+
+def test_unknown_addresses_get_the_404_page() -> None:
+    config = (REPOSITORY / "wrangler.jsonc").read_text(encoding="utf-8")
+
+    assert '"not_found_handling": "404-page"' in config
 
 
 def test_in_page_links_point_at_ids_that_exist() -> None:
