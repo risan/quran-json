@@ -90,7 +90,8 @@ def test_only_the_404_page_reports_a_missing_page() -> None:
         trackers = re.findall(r"<script[^>]*data-site=[^>]*>", html)
 
         assert trackers == [
-            '<script defer src="https://stats.risanb.com/script.js" data-site="quran-json.risanb.com"'
+            '<script defer src="https://stats.risanb.com/script.js"'
+            ' data-site="quran-json.risanb.com"'
             + (' data-auto="false" data-missing>' if page == "404.html" else ">")
         ], page
 
