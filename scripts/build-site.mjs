@@ -50,6 +50,7 @@ function isAllowed(relativePath) {
   const parts = relativePath.split(sep);
   return (
     relativePath === "index.html" ||
+    relativePath === "404.html" ||
     relativePath === join("app", "index.html") ||
     relativePath === "favicon.svg" ||
     ((parts[0] === "_astro" || parts[0] === "fonts") && parts.length > 1)

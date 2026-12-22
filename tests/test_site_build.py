@@ -39,6 +39,7 @@ def test_astro_adds_only_its_own_files() -> None:
     tree = _tree()
 
     assert (tree / "index.html").is_file()
+    assert (tree / "404.html").is_file()
     assert (tree / "app" / "index.html").is_file()
     assert (tree / "favicon.svg").is_file()
     assert list((tree / "_astro").glob("*.js"))
@@ -73,12 +74,20 @@ def test_the_romanisation_report_is_built_but_never_published() -> None:
 
 def test_every_local_link_and_asset_resolves() -> None:
     tree = _tree()
-    sources = [tree / "index.html", tree / "app" / "index.html"]
+    sources = [tree / "index.html", tree / "404.html", tree / "app" / "index.html"]
     sources.extend((tree / "_astro").glob("*.css"))
 
     for source in sources:
         for url in _targets(source):
             assert _resolves(tree, url), f"{source.relative_to(tree)} points at missing {url}"
+
+
+def test_only_the_404_page_reports_a_missing_page() -> None:
+    tree = _tree()
+
+    assert "data-missing" in (tree / "404.html").read_text(encoding="utf-8")
+    for page in ("index.html", "app/index.html"):
+        assert "data-missing" not in (tree / page).read_text(encoding="utf-8"), page
 
 
 def test_in_page_links_point_at_ids_that_exist() -> None:

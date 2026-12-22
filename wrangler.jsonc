@@ -10,7 +10,9 @@
   "name": "quran-json",
   "compatibility_date": "2026-09-14",
   "assets": {
-    "directory": "./cdn"
+    "directory": "./cdn",
+    // An unknown path, a data path included, answers 404 with the site's 404.html.
+    "not_found_handling": "404-page"
   },
   // The workers.dev URL is the published origin, so keep it enabled.
   "workers_dev": true,

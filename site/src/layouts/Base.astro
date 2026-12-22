@@ -5,10 +5,12 @@ import Header from "../components/Header.astro";
 interface Props {
   title: string;
   description: string;
-  current: "docs" | "reader";
+  current?: "docs" | "reader";
+  /** True on the 404 page: reports the address as a missing page instead of counting a view. */
+  missing?: boolean;
 }
 
-const { title, description, current } = Astro.props;
+const { title, description, current, missing = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -19,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!missing && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="color-scheme" content="light dark" />
     <!-- Runs before first paint so the saved theme never flashes. -->
@@ -44,6 +46,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       defer
       src="https://stats.risanb.com/script.js"
       data-site="quran-json.risanb.com"
+      data-auto={missing ? "false" : undefined}
+      data-missing={missing ? "" : undefined}
     ></script>
   </head>
   <body>
