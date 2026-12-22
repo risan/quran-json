@@ -89,15 +89,16 @@ def test_only_the_404_page_reports_a_missing_page() -> None:
         html = (tree / page).read_text(encoding="utf-8")
         trackers = re.findall(r"<script[^>]*data-site=[^>]*>", html)
 
-        assert len(trackers) == 1, page
-        for attribute in ("data-missing", 'data-auto="false"'):
-            assert (attribute in trackers[0]) == (page == "404.html"), f"{page}: {attribute}"
+        assert trackers == [
+            '<script defer src="https://stats.risanb.com/script.js" data-site="quran-json.risanb.com"'
+            + (' data-auto="false" data-missing>' if page == "404.html" else ">")
+        ], page
 
 
 def test_unknown_addresses_get_the_404_page() -> None:
     config = (REPOSITORY / "wrangler.jsonc").read_text(encoding="utf-8")
 
-    assert '"not_found_handling": "404-page"' in config
+    assert re.search(r'^\s*"not_found_handling": "404-page"', config, re.MULTILINE)
 
 
 def test_in_page_links_point_at_ids_that_exist() -> None:
