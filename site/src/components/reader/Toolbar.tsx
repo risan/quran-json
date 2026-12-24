@@ -141,7 +141,13 @@ export function Toolbar({
             {primary ? primary.author.replace(/^.*? Translation - /, "") : "No translation"}
           </Combobox>
         </div>
-        <Button variant="ghost" size="icon-sm" aria-label="Play this surah" onClick={onPlay}>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Play this surah"
+          data-pagepulse-click="Play surah"
+          onClick={onPlay}
+        >
           <PlayIcon aria-hidden="true" />
         </Button>
         <Button
