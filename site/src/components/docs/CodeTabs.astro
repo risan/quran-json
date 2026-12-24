@@ -35,6 +35,7 @@ const { label, tabs } = Astro.props;
       hidden
       class={buttonVariants({ variant: "ghost", size: "xs" })}
       aria-label="Copy the code"
+      data-pagepulse-click="Copy code"
     >
       <Copy className="size-3" data-copy-icon aria-hidden="true" />
       <Check className="hidden size-3" data-copied-icon aria-hidden="true" />
