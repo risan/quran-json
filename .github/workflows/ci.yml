@@ -5,6 +5,9 @@ on:
     branches: [master, main]
   pull_request:
 
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
 jobs:
   verify:
     runs-on: ubuntu-latest
