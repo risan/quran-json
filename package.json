@@ -5,8 +5,11 @@
   "scripts": {
     "site": "node scripts/build-site.mjs",
     "cdn": "uv run quran-json cdn",
-    "deploy": "npx wrangler deploy",
     "test": "uv run pytest",
-    "lint": "uv run ruff check . && uv run ruff format --check . && uv run mypy"
+    "lint": "uv run ruff check . && uv run ruff format --check . && uv run mypy",
+    "cf:deploy": "cf deploy ./cdn"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
   }
 }

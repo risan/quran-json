@@ -62,3 +62,7 @@ jobs:
       # published path carries a version segment, so this only smoke-tests the render.
       - name: build the CDN site
         run: uv run quran-json cdn
+
+      # Checks the Cloudflare package without a login or an upload.
+      - name: check the Cloudflare package
+        run: npm ci && npm run cf:deploy -- --dry-run
