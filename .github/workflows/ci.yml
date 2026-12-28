@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.12.0
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: site/package-lock.json
 
@@ -62,3 +62,11 @@ jobs:
       # published path carries a version segment, so this only smoke-tests the render.
       - name: build the CDN site
         run: uv run quran-json cdn
+
+      # The data render above leaves out the web pages, so the package needs the whole site.
+      - name: build the site to deploy
+        run: npm run site
+
+      # Checks the Cloudflare package without a login or an upload.
+      - name: check the Cloudflare package
+        run: npm ci && npm run cf:deploy -- --dry-run

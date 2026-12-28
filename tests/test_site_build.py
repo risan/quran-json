@@ -97,9 +97,9 @@ def test_only_the_404_page_reports_a_missing_page() -> None:
 
 
 def test_unknown_addresses_get_the_404_page() -> None:
-    config = (REPOSITORY / "wrangler.jsonc").read_text(encoding="utf-8")
+    config = (REPOSITORY / "cloudflare.config.ts").read_text(encoding="utf-8")
 
-    assert re.search(r'^\s*"not_found_handling": "404-page"', config, re.MULTILINE)
+    assert re.search(r"notFoundHandling: '404-page'", config, re.MULTILINE)
 
 
 def test_in_page_links_point_at_ids_that_exist() -> None:

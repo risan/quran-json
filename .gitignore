@@ -19,5 +19,5 @@ cdn/
 site/dist/
 site/.astro/
 
-# Cloudflare local state (wrangler dev)
-.wrangler/
+# Build output of cf
+.cloudflare/

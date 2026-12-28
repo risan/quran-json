@@ -153,4 +153,4 @@ build command must generate it (the build image has no `uv`):
 curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH" && uv sync --locked && npm ci --prefix site && npm run site
 ```
 
-The deploy command is `npx wrangler deploy`.
+The deploy command is `npm run cf:deploy`.

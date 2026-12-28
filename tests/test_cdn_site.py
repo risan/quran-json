@@ -1,8 +1,8 @@
 """The generated site's headers, which are the only part a static host must interpret.
 
 `_headers` cannot be exercised by reading a JSON file, so it is pinned here. Its inheritance
-and detach semantics follow Cloudflare Workers Static Assets and are checked with the local
-Wrangler Workers dev path when available.
+and detach semantics follow Cloudflare Workers Static Assets and are checked with the
+local Cloudflare runtime when available.
 """
 
 from __future__ import annotations
