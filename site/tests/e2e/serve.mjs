@@ -14,9 +14,9 @@ const types = {
 };
 
 /** A test run must not reach the analytics, the error tracker or the audio hosts. */
-export function blockOutside(context) {
+export function blockOutside(context, origin) {
   return context.route(
-    (address) => address.hostname !== "127.0.0.1",
+    (address) => address.origin !== origin,
     (route) => route.abort(),
   );
 }

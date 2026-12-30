@@ -26,9 +26,11 @@ async function theme(page, mode) {
 for (const [device, viewport] of Object.entries(sizes)) {
   for (const mode of ["light", "dark"]) {
     const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+
+    await blockOutside(context, base);
+
     const page = await context.newPage();
 
-    await blockOutside(context);
     await theme(page, mode);
 
     await page.goto(`${base}/`, { waitUntil: "networkidle" });

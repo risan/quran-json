@@ -63,6 +63,42 @@ def test_pages_name_the_social_image_and_icons_at_the_new_address() -> None:
     assert "og:image" not in (tree / "404.html").read_text(encoding="utf-8")
 
 
+def test_every_page_links_the_icons() -> None:
+    tree = _tree()
+
+    for page in ("index.html", "app/index.html", "404.html"):
+        html = (tree / page).read_text(encoding="utf-8")
+
+        assert '<link rel="icon" href="/favicon.ico" sizes="32x32">' in html, page
+        assert '<link rel="icon" type="image/svg+xml" href="/favicon.svg">' in html, page
+        assert '<link rel="apple-touch-icon" href="/apple-touch-icon.png">' in html, page
+
+
+def test_the_interface_fonts_ship_their_licence() -> None:
+    """OFL requires the licence and copyright notice to travel with the font."""
+    tree = _tree()
+    page = (tree / "index.html").read_text(encoding="utf-8")
+
+    for name in ("schibsted-grotesk.OFL.txt", "fragment-mono.OFL.txt"):
+        licence = (tree / "fonts" / name).read_text(encoding="utf-8")
+
+        assert "SIL OPEN FONT LICENSE" in licence, name
+        assert licence.startswith("Copyright"), name
+        assert f'href="/fonts/{name}"' in page, name
+
+
+def test_the_data_tree_is_published_byte_for_byte() -> None:
+    tree = _tree()
+    data = tree.parent / "data"
+    files = [path for path in data.rglob("*") if path.is_file()]
+
+    assert files
+    for path in files:
+        relative = path.relative_to(data)
+
+        assert (tree / relative).read_bytes() == path.read_bytes(), relative
+
+
 def test_old_site_paths_are_gone() -> None:
     tree = _tree()
 
