@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
@@ -65,7 +66,9 @@ def test_pages_name_the_social_image_and_icons_at_the_new_address() -> None:
 
 def test_the_sitemap_lists_every_page_and_robots_names_it() -> None:
     tree = _tree()
-    listed = re.findall(r"<loc>([^<]+)</loc>", (tree / "sitemap.xml").read_text(encoding="utf-8"))
+    names = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap = ElementTree.parse(tree / "sitemap.xml")
+    listed = [location.text for location in sitemap.findall("./s:url/s:loc", names)]
     canonical = [
         address
         for page in tree.rglob("*.html")
@@ -76,9 +79,13 @@ def test_the_sitemap_lists_every_page_and_robots_names_it() -> None:
 
     assert canonical
     assert sorted(listed) == sorted(canonical)
-    assert "Sitemap: https://quran.datatins.com/sitemap.xml" in (tree / "robots.txt").read_text(
-        encoding="utf-8"
-    )
+    assert (tree / "robots.txt").read_text(encoding="utf-8").split("\n") == [
+        "User-agent: *",
+        "Allow: /",
+        "",
+        "Sitemap: https://quran.datatins.com/sitemap.xml",
+        "",
+    ]
 
 
 def test_every_page_links_the_icons() -> None:
