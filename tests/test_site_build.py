@@ -63,6 +63,24 @@ def test_pages_name_the_social_image_and_icons_at_the_new_address() -> None:
     assert "og:image" not in (tree / "404.html").read_text(encoding="utf-8")
 
 
+def test_the_sitemap_lists_every_page_and_robots_names_it() -> None:
+    tree = _tree()
+    listed = re.findall(r"<loc>([^<]+)</loc>", (tree / "sitemap.xml").read_text(encoding="utf-8"))
+    canonical = [
+        address
+        for page in tree.rglob("*.html")
+        for address in re.findall(
+            r'<link rel="canonical" href="([^"]+)"', page.read_text(encoding="utf-8")
+        )
+    ]
+
+    assert canonical
+    assert sorted(listed) == sorted(canonical)
+    assert "Sitemap: https://quran.datatins.com/sitemap.xml" in (tree / "robots.txt").read_text(
+        encoding="utf-8"
+    )
+
+
 def test_every_page_links_the_icons() -> None:
     tree = _tree()
 
