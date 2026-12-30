@@ -365,7 +365,7 @@ export default function ReaderApp({ boot }: { boot: ReaderBoot }) {
 
   return (
     <TooltipProvider>
-      <div className="flex min-h-[calc(100dvh-3rem)] flex-col">
+      <div className="flex min-h-[calc(100dvh-var(--header-h)-var(--tabbar-h))] flex-col">
         <Toolbar
           boot={boot}
           chapter={chapter}
@@ -517,7 +517,7 @@ export default function ReaderApp({ boot }: { boot: ReaderBoot }) {
         onNeedReciters={() => void loadReciters()}
       />
 
-      <output className="pointer-events-none fixed inset-x-0 bottom-16 z-50 flex justify-center px-4">
+      <output className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+var(--tabbar-h))] z-50 flex justify-center px-4">
         {notice ? (
           <p className="bg-popover text-popover-foreground rounded-md border px-3 py-1.5 text-[13px] shadow-md">
             {notice}

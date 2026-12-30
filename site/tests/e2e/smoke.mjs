@@ -6,11 +6,13 @@
  */
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { serve } from "./serve.mjs";
+import { blockOutside, serve } from "./serve.mjs";
 
 const { server, url } = await serve(".build/assembled");
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+
+await blockOutside(page);
 const errors = [];
 
 page.on("pageerror", (error) => errors.push(error.message));
@@ -27,7 +29,7 @@ assert.ok((await page.locator("[data-translation-row]:not([hidden])").count()) >
 await page.goto(`${url}/app/#/2:255`);
 await page.waitForSelector("#v255");
 assert.match(await page.locator("h1").innerText(), /Al-Baqara/);
-assert.ok((await page.locator("#v255").getAttribute("class")).includes("border-l-brand"));
+assert.equal(await page.locator("#v255").getAttribute("data-linked"), "true");
 
 // Command palette jumps to a verse
 await page.keyboard.press("Control+k");
@@ -53,6 +55,38 @@ const audioRequest = await request;
 
 assert.match(audioRequest.url(), /\/036001\.mp3$/);
 await page.getByRole("region", { name: "Audio player" }).waitFor();
+
+// A theme saved before the move to datatins.com still counts
+await page.evaluate(() => localStorage.setItem("quran-json:theme", "dark"));
+await page.reload();
+assert.ok(await page.evaluate(() => document.documentElement.classList.contains("dark")));
+
+// Phone: the tab bar covers neither the audio bar nor the last verse
+await page.setViewportSize({ width: 390, height: 844 });
+await page.emulateMedia({ reducedMotion: "reduce" });
+await page.goto(`${url}/app/#/78`);
+await page.getByRole("button", { name: "Play 78:1", exact: true }).click();
+
+const player = page.getByRole("region", { name: "Audio player" });
+const tabs = page.locator(".tab-bar");
+
+await player.waitFor();
+
+// Mid-chapter the audio bar sticks to the bottom of the screen
+await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+
+let bar = await player.boundingBox();
+
+assert.ok(bar.y + bar.height <= (await tabs.boundingBox()).y, "the tab bar covers the audio bar");
+
+await page.evaluate(() =>
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+);
+bar = await player.boundingBox();
+
+const last = await page.locator("#v40").boundingBox();
+
+assert.ok(last.y + last.height <= bar.y, "the last verse is covered");
 
 assert.deepEqual(errors, []);
 await browser.close();

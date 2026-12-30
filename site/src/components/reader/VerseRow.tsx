@@ -57,10 +57,11 @@ export const VerseRow = memo(function VerseRow({
     <li
       id={`v${verse.id}`}
       data-verse={verse.id}
+      data-linked={linked || undefined}
       aria-current={playing ? "true" : undefined}
       className={cn(
-        "scroll-mt-28 border-b border-l-2 border-l-transparent py-3 pl-3 sm:grid sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-3",
-        (playing || linked) && "border-l-brand bg-muted/40",
+        "scroll-mt-28 border-b px-3 py-3 sm:grid sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-3",
+        (playing || linked) && "bg-muted",
       )}
     >
       <div className="mb-1 flex items-center gap-1 sm:mb-0 sm:flex-col sm:items-start sm:gap-0.5">

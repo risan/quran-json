@@ -48,6 +48,21 @@ def test_astro_adds_only_its_own_files() -> None:
     assert (tree / "fonts" / "sources.json").is_file()
 
 
+def test_pages_name_the_social_image_and_icons_at_the_new_address() -> None:
+    tree = _tree()
+
+    for icon in ("favicon.ico", "apple-touch-icon.png", "og.png"):
+        assert (tree / icon).is_file(), icon
+
+    for page, address in (("index.html", "/"), ("app/index.html", "/app/")):
+        html = (tree / page).read_text(encoding="utf-8")
+
+        assert f'<meta property="og:url" content="https://quran.datatins.com{address}">' in html
+        assert '<meta property="og:image" content="https://quran.datatins.com/og.png">' in html
+
+    assert "og:image" not in (tree / "404.html").read_text(encoding="utf-8")
+
+
 def test_old_site_paths_are_gone() -> None:
     tree = _tree()
 

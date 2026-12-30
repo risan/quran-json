@@ -48,7 +48,7 @@ export function AudioBar({
   return (
     <section
       aria-label="Audio player"
-      className="bg-background sticky bottom-0 z-30 flex min-h-12 items-center gap-1 border-t px-3"
+      className="bg-background sticky bottom-(--tabbar-h) z-30 flex min-h-12 items-center gap-1 border-t px-3"
     >
       <Button variant="ghost" size="icon-sm" aria-label="Previous" onClick={() => onStep(-1)}>
         <SkipBackIcon aria-hidden="true" />

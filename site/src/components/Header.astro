@@ -1,5 +1,5 @@
 ---
-import { Monitor, Moon, Sun } from "lucide-react";
+import { BookOpen, Braces, Monitor, Moon, Sun } from "lucide-react";
 import { buttonVariants } from "./ui/button";
 
 interface Props {
@@ -8,24 +8,26 @@ interface Props {
 
 const { current } = Astro.props;
 const links = [
-  { id: "docs", label: "Docs", href: "/" },
-  { id: "reader", label: "Reader", href: "/app/" },
+  { id: "docs", label: "Docs", href: "/", Icon: Braces },
+  { id: "reader", label: "Reader", href: "/app/", Icon: BookOpen },
 ] as const;
 ---
 
-<header class="bg-background sticky top-0 z-40 h-12 border-b">
-  <div class="flex h-full items-center gap-4 px-4">
-    <a href="/" class="font-mono text-sm font-semibold tracking-tight text-foreground no-underline">
-      quran-json
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" class="wordmark">
+      <!-- The mark of public/favicon.svg without its blue square. -->
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="var(--brand)" d="M2 3h4a5 5 0 0 1 5 5v13H7a5 5 0 0 1-5-5z"></path>
+        <path fill="var(--soga)" d="M22 3h-4a5 5 0 0 0-5 5v13h4a5 5 0 0 0 5-5z"></path>
+      </svg>
+      Quran JSON
     </a>
-    <nav aria-label="Main" class="flex items-center gap-1">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          aria-current={link.id === current ? "page" : undefined}
-          class="text-muted-foreground hover:text-foreground aria-[current=page]:text-brand rounded-md px-2 py-1 text-[13px] font-medium no-underline aria-[current=page]:font-semibold"
-        >
-          {link.label}
+    <nav aria-label="Main" class="site-nav">
+      {links.map(({ id, label, href, Icon }) => (
+        <a href={href} aria-current={id === current ? "page" : undefined}>
+          <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
+          {label}
         </a>
       ))}
     </nav>
@@ -54,9 +56,18 @@ const links = [
   </div>
 </header>
 
+<nav aria-label="Main" class="tab-bar">
+  {links.map(({ id, label, href, Icon }) => (
+    <a href={href} aria-current={id === current ? "page" : undefined}>
+      <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+      {label}
+    </a>
+  ))}
+</nav>
+
 <script>
   const KEY = "quran-json:theme";
-  const modes = ["light", "dark", "system"] as const;
+  const modes = ["system", "light", "dark"] as const;
   type Mode = (typeof modes)[number];
 
   function currentMode(): Mode {
