@@ -42,9 +42,9 @@ async function filesUnder(directory, prefix = "") {
 }
 
 /**
- * Astro may add only its own pages, hashed assets, fonts, icons and social image, and never a path the
- * data tree already publishes: a page that shadowed `/manifest.json` would silently break
- * every consumer.
+ * Astro may add only its own pages, hashed assets, fonts, icons, social image and the files for
+ * search engines, and never a path the data tree already publishes: a page that shadowed
+ * `/manifest.json` would silently break every consumer.
  */
 function isAllowed(relativePath) {
   const parts = relativePath.split(sep);
@@ -56,6 +56,8 @@ function isAllowed(relativePath) {
     relativePath === "favicon.ico" ||
     relativePath === "apple-touch-icon.png" ||
     relativePath === "og.png" ||
+    relativePath === "robots.txt" ||
+    relativePath === "sitemap.xml" ||
     ((parts[0] === "_astro" || parts[0] === "fonts") && parts.length > 1)
   );
 }
