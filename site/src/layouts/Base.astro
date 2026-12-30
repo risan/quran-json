@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import mainFont from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 
 interface Props {
@@ -22,8 +23,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     {!missing && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+    {!missing && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Quran JSON" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={new URL("/og.png", Astro.site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
     <!-- Runs before first paint so the saved theme never flashes. -->
     <script is:inline>
       (function () {
@@ -45,7 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       is:inline
       defer
       src="https://patrol.risanb.com/script.js"
-      data-site="quran-json.risanb.com"
+      data-site="quran.datatins.com"
       data-auto={missing ? "false" : undefined}
       data-missing={missing ? "" : undefined}
     ></script>

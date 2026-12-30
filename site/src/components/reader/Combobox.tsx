@@ -71,7 +71,10 @@ export function Combobox({
             size="default"
             aria-label={label}
             disabled={disabled}
-            className={cn("justify-between font-normal", className)}
+            className={cn(
+              "disabled:text-muted-foreground justify-between font-normal disabled:opacity-100",
+              className,
+            )}
           />
         }
       >

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource/fragment-mono/400.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -29,8 +30,8 @@
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Schibsted Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, Menlo, Consolas, monospace;
   --font-heading: var(--font-sans);
   --font-arabic: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
   --color-background: var(--background);
@@ -52,60 +53,83 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
-  --radius-sm: calc(var(--radius) - 2px);
+  --radius-sm: 2px;
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 6px);
-  --radius-3xl: calc(var(--radius) + 8px);
-  --radius-4xl: calc(var(--radius) + 10px);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: var(--shadow-pop);
+  --shadow-lg: var(--shadow-pop);
 }
 
+/* The "nila and soga" palette of the datatins sites: indigo and the brown of soga bark on
+   unbleached cotton. The family's `--accent` is `--brand` here, and its `--muted` text colour is
+   `--muted-foreground`, because shadcn uses those two names for backgrounds. */
 :root {
-  --radius: 0.375rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.006 286);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.006 286);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.006 286);
-  --primary: oklch(0.21 0.006 286);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286);
-  --secondary-foreground: oklch(0.21 0.006 286);
-  --muted: oklch(0.967 0.001 286);
-  --muted-foreground: oklch(0.5 0.012 286);
-  --accent: oklch(0.967 0.001 286);
-  --accent-foreground: oklch(0.21 0.006 286);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.92 0.004 286);
-  --input: oklch(0.9 0.004 286);
-  --brand: oklch(0.52 0.09 160);
-  --ring: oklch(0.52 0.09 160);
+  --paper: #f3f1ec;
+  --surface: #fbfaf7;
+  --panel: #ebe8e1;
+  --ink: #1b1a17;
+  --ink-2: #3f3c36;
+  --muted-foreground: #6a655c;
+  --rule: #e0dcd3;
+  --rule-strong: #c8c2b5;
+  --brand: #2e3a8c;
+  --accent: #e6e7f2;
+  --on-accent: #fbfaf7;
+  --soga: #8e4e24;
+  --destructive: #b2361f;
+  --shadow-pop: 0 4px 16px rgb(0 0 0 / 12%);
+
+  --radius: 4px;
+  --header-h: 3rem;
+  --tabbar-h: 0px;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-accent);
+  --secondary: var(--panel);
+  --secondary-foreground: var(--ink);
+  --muted: var(--panel);
+  --accent-foreground: var(--ink);
+  --border: var(--rule);
+  --input: var(--rule-strong);
+  --ring: var(--brand);
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.16 0.004 286);
-  --foreground: oklch(0.95 0.002 286);
-  --card: oklch(0.19 0.005 286);
-  --card-foreground: oklch(0.95 0.002 286);
-  --popover: oklch(0.2 0.005 286);
-  --popover-foreground: oklch(0.95 0.002 286);
-  --primary: oklch(0.93 0.002 286);
-  --primary-foreground: oklch(0.21 0.006 286);
-  --secondary: oklch(0.25 0.006 286);
-  --secondary-foreground: oklch(0.95 0.002 286);
-  --muted: oklch(0.25 0.006 286);
-  --muted-foreground: oklch(0.7 0.01 286);
-  --accent: oklch(0.26 0.006 286);
-  --accent-foreground: oklch(0.95 0.002 286);
-  --destructive: oklch(0.7 0.18 22);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --brand: oklch(0.72 0.1 160);
-  --ring: oklch(0.72 0.1 160);
+  --paper: #121315;
+  --surface: #191a1d;
+  --panel: #212327;
+  --ink: #ebe8e1;
+  --ink-2: #c9c5bc;
+  --muted-foreground: #9b968c;
+  --rule: #2a2c30;
+  --rule-strong: #3b3e44;
+  --brand: #a3abf0;
+  --accent: #24274a;
+  --on-accent: #121315;
+  --soga: #dc9a66;
+  --destructive: #f07c64;
+  --shadow-pop: 0 4px 16px rgb(0 0 0 / 40%);
   color-scheme: dark;
+}
+
+@media (max-width: 719px) {
+  :root {
+    --tabbar-h: 52px;
+  }
 }
 
 @layer base {
@@ -116,12 +140,24 @@
   html {
     @apply font-sans;
     scroll-padding-top: 4rem;
+    scroll-padding-bottom: var(--tabbar-h);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-foreground text-sm antialiased;
     min-width: 320px;
+    padding-bottom: var(--tabbar-h);
+  }
+
+  /* Solid pairs, not Tailwind's see-through defaults, so the text stays at 4.5:1. */
+  ::selection {
+    background: var(--brand);
+    color: var(--on-accent);
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -143,6 +179,107 @@
     line-height: 2;
     direction: rtl;
     text-align: right;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1360px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    display: flex;
+    align-self: stretch;
+    gap: 2px;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 12px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .site-nav a:hover {
+    color: var(--ink);
+  }
+
+  .site-nav a[aria-current="page"] {
+    border-bottom-color: var(--brand);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .tab-bar {
+    display: none;
+  }
+
+  @media (max-width: 719px) {
+    .site-header-inner {
+      padding: 0 12px;
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    .tab-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      height: var(--tabbar-h);
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    .tab-bar a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--muted-foreground);
+      font-size: 0.6875rem;
+      font-weight: 500;
+    }
+
+    .tab-bar a[aria-current="page"] {
+      color: var(--brand);
+      font-weight: 600;
+    }
   }
 
   .theme-icon {

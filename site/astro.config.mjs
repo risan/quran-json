@@ -54,7 +54,7 @@ function serveData() {
 }
 
 export default defineConfig({
-  site: "https://quran-json.risanb.com",
+  site: "https://quran.datatins.com",
   base: "/",
   output: "static",
   outDir: fileURLToPath(new URL("../.build/site/", import.meta.url)),
@@ -64,7 +64,7 @@ export default defineConfig({
   integrations: [react()],
   markdown: {
     shikiConfig: {
-      themes: { light: "github-light", dark: "github-dark" },
+      themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },
     },
   },
   vite: {

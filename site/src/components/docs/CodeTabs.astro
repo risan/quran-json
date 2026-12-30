@@ -11,7 +11,7 @@ interface Props {
 const { label, tabs } = Astro.props;
 ---
 
-<div data-tabs class="overflow-hidden rounded-md border">
+<div data-tabs class="bg-card overflow-hidden rounded-md border">
   <div class="flex items-center justify-between border-b px-1 py-1">
     <div role="tablist" aria-label={label} data-tablist hidden class="flex gap-0.5">
       {tabs.map((tab, index) => (
@@ -50,7 +50,7 @@ const { label, tabs } = Astro.props;
       <Code
         code={tab.code}
         lang={tab.lang}
-        themes={{ light: "github-light", dark: "github-dark" }}
+        themes={{ light: "github-light-high-contrast", dark: "github-dark-high-contrast" }}
         defaultColor="light"
         wrap={false}
       />

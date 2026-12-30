@@ -6,7 +6,7 @@
  */
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
-import { serve } from "./serve.mjs";
+import { blockOutside, serve } from "./serve.mjs";
 
 const { server, url: base } = await serve(process.env.ASSEMBLED ?? ".build/assembled");
 const out = process.env.OUT_DIR ?? ".works/quran-overhaul/site-evidence";
@@ -26,6 +26,9 @@ async function theme(page, mode) {
 for (const [device, viewport] of Object.entries(sizes)) {
   for (const mode of ["light", "dark"]) {
     const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+
+    await blockOutside(context, base);
+
     const page = await context.newPage();
 
     await theme(page, mode);

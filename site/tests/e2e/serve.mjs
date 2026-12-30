@@ -13,6 +13,14 @@ const types = {
   ".txt": "text/plain",
 };
 
+/** A test run must not reach the analytics, the error tracker or the audio hosts. */
+export function blockOutside(context, origin) {
+  return context.route(
+    (address) => address.origin !== origin,
+    (route) => route.abort(),
+  );
+}
+
 /** A static file server for the assembled tree, standing in for Cloudflare Workers. */
 export function serve(root, port = 0) {
   const server = createServer(async (request, response) => {
