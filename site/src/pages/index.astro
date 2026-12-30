@@ -184,6 +184,12 @@ const textRows = textSources
 const knownIds = new Set(textRows.flatMap((row) => row.ids));
 const otherTextIds = scripts.map((script) => script.id).filter((id) => !knownIds.has(id));
 const fontLicences = [...new Set(coverage.fonts.map((font) => font.license))];
+// The coverage report is about the Arabic fonts, so the two interface fonts are added here.
+const creditedFonts = [
+  ...coverage.fonts,
+  { name: "Schibsted Grotesk", license_file: "/fonts/schibsted-grotesk.OFL.txt" },
+  { name: "Fragment Mono", license_file: "/fonts/fragment-mono.OFL.txt" },
+];
 
 const notUsed = [...sources.withheld];
 const notUsedSources = [
@@ -710,9 +716,9 @@ const stats = [
                 </tr>
               ))}
               <tr>
-                <td>Fonts ({coverage.fonts.length})</td>
+                <td>Fonts ({creditedFonts.length})</td>
                 <td class="text-muted-foreground max-w-[28rem]">
-                  {coverage.fonts.map((font, index) => (
+                  {creditedFonts.map((font, index) => (
                     <>
                       {index > 0 ? ", " : ""}
                       <a href={font.license_file} class="link">

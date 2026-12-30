@@ -150,9 +150,14 @@
     padding-bottom: var(--tabbar-h);
   }
 
+  /* Solid pairs, not Tailwind's see-through defaults, so the text stays at 4.5:1. */
   ::selection {
-    background: color-mix(in srgb, var(--brand) 28%, transparent);
-    color: inherit;
+    background: var(--brand);
+    color: var(--on-accent);
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
   }
 
   @media (prefers-reduced-motion: no-preference) {

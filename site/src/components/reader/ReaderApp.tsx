@@ -168,6 +168,8 @@ export default function ReaderApp({ boot }: { boot: ReaderBoot }) {
     attempt,
   });
   const view = state.view && state.view.chapterId === chapter.id ? state.view : null;
+  // The old verses stay on screen at full contrast, so a message says that new ones are coming.
+  const message = notice ?? (view && state.status === "loading" ? "Loading..." : null);
 
   useEffect(() => {
     document.title = `${chapter.transliteration} · quran-json reader`;
@@ -413,11 +415,7 @@ export default function ReaderApp({ boot }: { boot: ReaderBoot }) {
                   </Button>
                 </div>
               ) : view ? (
-                <div
-                  className={
-                    state.status === "loading" ? "opacity-60 transition-opacity" : undefined
-                  }
-                >
+                <div aria-busy={state.status === "loading"}>
                   {view.opening.map((line) => (
                     <p
                       key={line}
@@ -518,9 +516,9 @@ export default function ReaderApp({ boot }: { boot: ReaderBoot }) {
       />
 
       <output className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+var(--tabbar-h))] z-50 flex justify-center px-4">
-        {notice ? (
+        {message ? (
           <p className="bg-popover text-popover-foreground rounded-md border px-3 py-1.5 text-[13px] shadow-md">
-            {notice}
+            {message}
           </p>
         ) : null}
       </output>
