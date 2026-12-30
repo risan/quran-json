@@ -19,7 +19,7 @@ import {
 
 const { manifest, translations, transliterations, reciters, coverage, sources } = loadCatalog();
 
-const origin = "https://quran-json.risanb.com";
+const origin = "https://quran.datatins.com";
 const scriptGroups = groupScripts(manifest.scripts);
 const scripts = scriptGroups.flatMap((group) => group.scripts);
 const scriptIds = new Set(scripts.map((script) => script.id));

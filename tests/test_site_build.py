@@ -91,7 +91,7 @@ def test_only_the_404_page_reports_a_missing_page() -> None:
 
         assert trackers == [
             '<script defer src="https://patrol.risanb.com/script.js"'
-            ' data-site="quran-json.risanb.com"'
+            ' data-site="quran.datatins.com"'
             + (' data-auto="false" data-missing>' if page == "404.html" else ">")
         ], page
 

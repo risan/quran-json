@@ -54,7 +54,7 @@ function serveData() {
 }
 
 export default defineConfig({
-  site: "https://quran-json.risanb.com",
+  site: "https://quran.datatins.com",
   base: "/",
   output: "static",
   outDir: fileURLToPath(new URL("../.build/site/", import.meta.url)),

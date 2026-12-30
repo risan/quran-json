@@ -4,17 +4,20 @@ The Quran as static JSON files: Arabic text in 15 scripts, 130 translations in 8
 3 transliterations, and links to per-ayah recitations. No API key and no server code. You
 fetch a file.
 
-- Docs: <https://quran-json.risanb.com/>
-- Reader: <https://quran-json.risanb.com/app/>
+- Docs: <https://quran.datatins.com/>
+- Reader: <https://quran.datatins.com/app/>
+
+The old address, `quran-json.risanb.com`, sends you to the new one. `curl` then needs `-L` to
+follow it.
 
 ## Quick start
 
 ```bash
-curl -s https://quran-json.risanb.com/text/uthmani/chapters/1.json
+curl -s https://quran.datatins.com/text/uthmani/chapters/1.json
 ```
 
 ```js
-const base = "https://quran-json.risanb.com";
+const base = "https://quran.datatins.com";
 const [arabic, english] = await Promise.all([
   fetch(`${base}/text/uthmani/chapters/2.json`).then((r) => r.json()),
   fetch(`${base}/translations/en-saheeh/chapters/2.json`).then((r) => r.json()),
