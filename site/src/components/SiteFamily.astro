@@ -1,0 +1,177 @@
+---
+// The sister sites of the same group, and the start page of all of them. This file is the same in all repos of
+// datatins.com, so change it in all of them.
+interface Props {
+  /** The host of this site, such as fx.datatins.com. */
+  host: string;
+  locale?: "en" | "id";
+}
+
+const { host, locale = "en" } = Astro.props;
+const GROUPS = [
+  {
+    title: { en: "More Indonesia data", id: "Data Indonesia lainnya" },
+    sites: [
+      {
+        name: "Wilayah ID",
+        host: "wilayah.datatins.com",
+        paths: { en: "/en/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M2 5L7.6 2L7.6 19L2 22zM16.4 5L22 2L22 19L16.4 22z"/><path fill="var(--soga)" d="M9.4 2L14.6 5L14.6 22L9.4 19z"/>',
+      },
+      {
+        name: "Biaya Hidup",
+        host: "biayahidup.datatins.com",
+        paths: { en: "/en/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M2 10H22L20 19.3A3.4 3.4 0 0 1 16.7 22H7.3A3.4 3.4 0 0 1 4 19.3zM8 13V19H10V13zM14 13V19H16V13z"/><path fill="var(--soga)" d="M4.6 8A7.5 6 0 0 1 19.4 8H16.6A4.8 3.4 0 0 0 7.4 8z"/>',
+      },
+      {
+        name: "Sekolah",
+        host: "sekolah.datatins.com",
+        paths: { en: "/en/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M2 9h4a5 5 0 0 1 5 5v8H7a5 5 0 0 1-5-5zM22 9h-4a5 5 0 0 0-5 5v8h4a5 5 0 0 0 5-5z"/><path fill="var(--soga)" d="M9 7.5V4.6A2.6 2.6 0 0 1 11.6 2H15v2.9a2.6 2.6 0 0 1-2.6 2.6z"/>',
+      },
+      {
+        name: "Bencana",
+        host: "bencana.datatins.com",
+        paths: { en: "/en/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M2 22v-1c4.4-2.6 6-6.6 6.7-11.5h6.6C16 14.4 17.6 18.4 22 21v1z"/><path fill="var(--soga)" d="M9.6 7.5V4.4a2.4 2.4 0 0 1 2.4-2.4h2.4v3.1a2.4 2.4 0 0 1-2.4 2.4z"/>',
+      },
+      {
+        name: "APBD",
+        host: "apbd.datatins.com",
+        paths: { en: "/en/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M12 1.8 22 7v2.3H2V7zM3.2 11h3.6v7H3.2zM17.2 11h3.6v7h-3.6zM2 19.7h20V22H2z"/><path fill="var(--soga)" d="M12 10.9a3.6 3.6 0 1 1 0 7.2a3.6 3.6 0 0 1 0-7.2z"/>',
+      },
+    ],
+  },
+  {
+    title: { en: "More finance data", id: "Data keuangan lainnya" },
+    sites: [
+      {
+        name: "Saham ID",
+        host: "saham.datatins.com",
+        paths: { en: "/en/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M2 22v-3a5 5 0 0 1 5-5v3a5 5 0 0 1-5 5zM9.5 22V13a5 5 0 0 1 5-5v9a5 5 0 0 1-5 5z"/><path fill="var(--soga)" d="M17 22V7a5 5 0 0 1 5-5v15a5 5 0 0 1-5 5z"/>',
+      },
+      {
+        name: "Reksadana ID",
+        host: "reksadana.datatins.com",
+        paths: { en: "/en/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M2 2h4a5 5 0 0 1 5 5v4H7a5 5 0 0 1-5-5zM2 22h4a5 5 0 0 0 5-5v-4H7a5 5 0 0 0-5 5zM22 22h-4a5 5 0 0 1-5-5v-4h4a5 5 0 0 1 5 5z"/><path fill="var(--soga)" d="M22 2h-4a5 5 0 0 0-5 5v4h4a5 5 0 0 0 5-5z"/>',
+      },
+      {
+        name: "FX",
+        host: "fx.datatins.com",
+        paths: { en: "/", id: "/id/" },
+        logo: '<path fill="var(--family-accent)" d="M2 11V9a7 7 0 0 1 7-7h13v2a7 7 0 0 1-7 7z"/><path fill="var(--soga)" d="M2 22v-2a7 7 0 0 1 7-7h13v2a7 7 0 0 1-7 7z"/>',
+      },
+    ],
+  },
+  {
+    title: { en: "More from datatins", id: "Lainnya dari datatins" },
+    sites: [
+      {
+        name: "Country",
+        host: "country.datatins.com",
+        paths: { en: "/", id: "/id/" },
+        logo: '<path fill="var(--family-accent)" d="M8.2 2.75A10 10 0 0 0 2.05 11H6.6A20 20 0 0 1 8.2 2.75zM15.8 2.75A10 10 0 0 1 21.95 11H17.4A20 20 0 0 0 15.8 2.75zM8.2 21.25A10 10 0 0 1 2.05 13H6.6A20 20 0 0 0 8.2 21.25zM15.8 21.25A10 10 0 0 0 21.95 13H17.4A20 20 0 0 1 15.8 21.25z"/><path fill="var(--soga)" d="M12 2C10 4 8.7 7.3 8.6 11H15.4C15.3 7.3 14 4 12 2zM12 22C10 20 8.7 16.7 8.6 13H15.4C15.3 16.7 14 20 12 22z"/>',
+      },
+      {
+        name: "Quran JSON",
+        host: "quran.datatins.com",
+        paths: { en: "/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M8 2H6.5A3.5 3.5 0 0 0 3 5.5V8.8A2 2 0 0 1 1 10.8V13.2A2 2 0 0 1 3 15.2V18.5A3.5 3.5 0 0 0 6.5 22H8V19H7A1 1 0 0 1 6 18V14.5A3.2 3.2 0 0 0 4.6 12A3.2 3.2 0 0 0 6 9.5V6A1 1 0 0 1 7 5H8zM16 2H17.5A3.5 3.5 0 0 1 21 5.5V8.8A2 2 0 0 0 23 10.8V13.2A2 2 0 0 0 21 15.2V18.5A3.5 3.5 0 0 1 17.5 22H16V19H17A1 1 0 0 0 18 18V14.5A3.2 3.2 0 0 1 19.4 12A3.2 3.2 0 0 1 18 9.5V6A1 1 0 0 0 17 5H16z"/><path fill="var(--soga)" d="M12 7.2L13.41 8.61L15.39 8.61L15.39 10.59L16.8 12L15.39 13.41L15.39 15.39L13.41 15.39L12 16.8L10.59 15.39L8.61 15.39L8.61 13.41L7.2 12L8.61 10.59L8.61 8.61L10.59 8.61z"/>',
+      },
+      {
+        name: "Workset",
+        host: "workset.datatins.com",
+        paths: { en: "/", id: "/" },
+        logo: '<path fill="var(--family-accent)" d="M2.4 8H3.8V16H2.4A1.4 1.4 0 0 1 1 14.6V9.4A1.4 1.4 0 0 1 2.4 8zM6.5 4H7.5A1.5 1.5 0 0 1 9 5.5V18.5A1.5 1.5 0 0 1 7.5 20H6.5A1.5 1.5 0 0 1 5 18.5V5.5A1.5 1.5 0 0 1 6.5 4zM16.5 4H17.5A1.5 1.5 0 0 1 19 5.5V18.5A1.5 1.5 0 0 1 17.5 20H16.5A1.5 1.5 0 0 1 15 18.5V5.5A1.5 1.5 0 0 1 16.5 4zM20.2 8H21.6A1.4 1.4 0 0 1 23 9.4V14.6A1.4 1.4 0 0 1 21.6 16H20.2V8z"/><path fill="var(--soga)" d="M9 10.3H15V13.7H9V10.3z"/>',
+      },
+    ],
+  },
+];
+const DATATINS =
+  '<path fill="var(--soga)" d="M3 7a5 5 0 0 1 5-5h13a5 5 0 0 1-5 5z"/><path fill="var(--family-accent)" d="M3 9h18v5H3zM3 16h18v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/>';
+const group = GROUPS.find(({ sites }) => sites.some((site) => site.host === host))!;
+const links = [
+  ...group.sites
+    .filter((site) => site.host !== host)
+    .map(({ name, host: other, paths, logo }) => ({
+      name,
+      href: `https://${other}${paths[locale]}`,
+      logo,
+    })),
+  {
+    name: "datatins.com",
+    href: `https://datatins.com${locale === "id" ? "/id/" : "/"}`,
+    logo: DATATINS,
+  },
+];
+---
+
+<nav class="site-family" aria-label={group.title[locale]}>
+  <p>{group.title[locale]}</p>
+  <ul>
+    {links.map(({ name, href, logo }) => (
+      <li>
+        <a href={href}>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" set:html={logo} />
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .site-family {
+    /* Quran JSON has the accent of the family under another name. */
+    --family-accent: var(--brand, var(--accent));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
+
+  .site-family p {
+    margin: 0;
+  }
+
+  .site-family ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-family a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    color: var(--ink, var(--foreground));
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-family a:hover {
+    color: var(--family-accent);
+  }
+
+  .site-family svg {
+    flex: none;
+  }
+
+  @media (max-width: 719px) {
+    .site-family p {
+      width: 100%;
+    }
+  }
+</style>
