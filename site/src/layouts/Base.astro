@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import mainFont from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
+import SiteFamily from "../components/SiteFamily.astro";
 
 interface Props {
   title: string;
@@ -72,5 +73,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <Header current={current} />
     <slot />
+    {
+      // The reader fills the whole screen, so it has no footer.
+      current !== "reader" && (
+        <footer class="text-muted-foreground border-t px-4 py-4 [&_nav]:border-b-0! [&_nav]:pb-0!">
+          <SiteFamily host="quran.datatins.com" />
+        </footer>
+      )
+    }
   </body>
 </html>
