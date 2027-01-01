@@ -25,6 +25,13 @@ page.on("pageerror", (error) => errors.push(error.message));
 // Docs
 await page.goto(`${url}/`);
 assert.equal(await page.locator("h1").innerText(), "Quran JSON");
+assert.deepEqual(
+  await page
+    .getByRole("navigation", { name: "More from datatins" })
+    .getByRole("link")
+    .evaluateAll((links) => links.map(({ href }) => href)),
+  ["https://country.datatins.com/", "https://workset.datatins.com/", "https://datatins.com/"],
+);
 await page.getByRole("tab", { name: "Python" }).click();
 assert.ok(await page.getByRole("tabpanel", { name: "Python" }).isVisible());
 await page.locator("#translation-search").fill("indonesian");
